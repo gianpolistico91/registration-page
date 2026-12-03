@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration | Studio North</title>
+  <meta name="description" content="Dynamic registration page with live validation and a custom job list.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Component: Header -->
+  <header id="header" class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#content">
+        <span class="brand-mark" aria-hidden="true">SN</span>
+        <span class="brand-text">
+          <span class="brand-name">Studio North</span>
+          <span class="brand-tag">Member registration</span>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#content">Register</a>
+        <a href="#sidebar">Guide</a>
+        <a href="#footer">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page-body">
+    <!-- Component: Content. Children: text fields, checkbox, dropdown, buttons. -->
+    <main id="content" class="content">
+      <div id="successMessage" class="success" hidden role="status" aria-live="polite">
+        <p class="success-kicker">Registration received</p>
+        <h2>You're registered.</h2>
+        <p>Your registration was submitted successfully.</p>
+        <dl class="summary">
+          <div>
+            <dt>Name</dt>
+            <dd id="summaryName"></dd>
+          </div>
+          <div>
+            <dt>Age</dt>
+            <dd id="summaryAge"></dd>
+          </div>
+          <div>
+            <dt>Address</dt>
+            <dd id="summaryAddress"></dd>
+          </div>
+          <div>
+            <dt>IsEmployed?</dt>
+            <dd id="summaryEmployed"></dd>
+          </div>
+          <div>
+            <dt>List of Jobs</dt>
+            <dd id="summaryJob"></dd>
+          </div>
+          <div id="summaryCustomRow" hidden>
+            <dt>CustomJob</dt>
+            <dd id="summaryCustom"></dd>
+          </div>
+        </dl>
+      </div>
+
+      <form id="registrationForm" class="registration-form" novalidate>
+        <p class="eyebrow">Create your account</p>
+        <h1>Registration</h1>
+        <p class="lede">Tell us who you are. Messages appear under a field as soon as the value is invalid.</p>
+        <p id="formError" class="form-error" hidden>Please correct the fields below before submitting.</p>
+
+        <!-- Text fields: Name, Age, Address, CustomJob -->
+        <section class="form-section" aria-label="Text fields">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="e.g. Maya Chen">
+            <p class="validation" id="nameError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 21">
+            <p class="validation" id="ageError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="4" autocomplete="street-address" placeholder="Street, city, and postal code"></textarea>
+            <p class="validation" id="addressError" hidden></p>
+          </div>
+
+          <div class="field">
+            <label for="customJob">CustomJob</label>
+            <input id="customJob" name="customJob" type="text" autocomplete="off" placeholder="Type a job title, then click AddJob">
+            <p class="validation" id="customJobError" hidden></p>
+            <p class="status" id="customJobStatus" aria-live="polite"></p>
+          </div>
+        </section>
+
+        <!-- Checkbox -->
+        <section class="form-section" aria-label="Employment">
+          <div class="field field-check">
+            <label class="check-label" for="isEmployed">
+              <input type="checkbox" id="isEmployed" name="isEmployed">
+              <span>IsEmployed?</span>
+            </label>
+            <p class="hint">Check this box to open the job list. Uncheck it and the list stays hidden.</p>
+          </div>
+        </section>
+
+        <!-- Dropdown: shown only while IsEmployed is checked -->
+        <section class="form-section" id="jobListField" hidden aria-label="List of Jobs">
+          <div class="field">
+            <label for="jobList">List of Jobs</label>
+            <select id="jobList" name="jobList"></select>
+            <p class="validation" id="jobError" hidden></p>
+          </div>
+        </section>
+
+        <!-- Buttons -->
+        <section class="form-section" aria-label="Actions">
+          <div class="actions">
+            <button type="button" id="addJob" class="btn btn-secondary">AddJob</button>
+            <button type="submit" id="submitBtn" class="btn btn-primary">Submit</button>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <!-- Component: Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <p class="sidebar-kicker">Before you submit</p>
+      <h2>How this form works</h2>
+      <ol class="guide">
+        <li>
+          <strong>Age</strong>
+          <span>Enter a number. Under 18 is not accepted.</span>
+        </li>
+        <li>
+          <strong>Name, Address, CustomJob</strong>
+          <span>Use words. A value that is only a number is rejected.</span>
+        </li>
+        <li>
+          <strong>IsEmployed?</strong>
+          <span>The job dropdown appears only while this box is checked.</span>
+        </li>
+        <li>
+          <strong>AddJob</strong>
+          <span>Type a new title in CustomJob and click AddJob. Empty titles and duplicates are ignored.</span>
+        </li>
+      </ol>
+      <div class="sidebar-note">
+        <p>Default roles already in the list: Web Developer, Software Engineer, and IT Specialist.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Component: Footer -->
+  <footer id="footer" class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Studio North</p>
+        <p>Registration desk for new members. Your details stay in this browser until you submit.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="#content">Registration form</a></li>
+        <li><a href="#sidebar">Field guide</a></li>
+        <li><a href="mailto:hello@studionorth.example">hello@studionorth.example</a></li>
+      </ul>
+      <p class="copyright">© 2026 Studio North. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
